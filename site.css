@@ -670,8 +670,9 @@ main > section + section { border-top: 1px solid var(--line); }
 .doc-link:hover { background: var(--surface-2); border-color: var(--line-strong); }
 .doc-link strong {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 500;
