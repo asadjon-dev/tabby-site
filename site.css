@@ -478,14 +478,14 @@ main > section + section { border-top: 1px solid var(--line); }
   line-height: 1.7;
   color: var(--ink-soft);
 }
-.privacy-list { display: flex; flex-direction: column; gap: 4px; }
+.privacy-list { display: flex; flex-direction: column; gap: 12px; }
 .privacy-list li {
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 10px 20px 18px;
+  gap: 16px;
+  padding: 16px 20px 24px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line);
