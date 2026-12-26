@@ -522,11 +522,11 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 
 .privacy-list li:nth-child(-n+2) strong {
-     margin-bottom: -16px;
+     margin-bottom: -5px;
 }
 
 .privacy-list li:nth-child(-n+2) span:not(.p-icon) {
-  margin-top: -3px;
+  margin-top: 0px;
 }
 .privacy-list span:not(.p-icon) {
   display: block;
