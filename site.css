@@ -456,8 +456,8 @@ main > section + section { border-top: 1px solid var(--line); }
   margin: 0 auto;
   padding: 48px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
   align-items: center;
   border-radius: 20px;
   border: 1px solid var(--line);
