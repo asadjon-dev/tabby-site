@@ -518,7 +518,7 @@ main > section + section { border-top: 1px solid var(--line); }
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
-  margin-bottom: -18px;
+  margin-bottom: -3px;
 }
 
 .privacy-list li:nth-child(-n+2) strong {
