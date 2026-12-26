@@ -198,7 +198,7 @@ h1, h2, h3, p { margin-top: 0; }
   white-space: nowrap;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.btn svg { width: 16px; height: 16px; flex: none; }
+.btn svg { width: 20px; height: 20px; flex: none; }
 .btn:active { transform: translateY(1px); }
 .btn-primary {
   color: #fff;
