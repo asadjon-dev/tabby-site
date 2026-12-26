@@ -367,7 +367,7 @@ main > section + section { border-top: 1px solid var(--line); }
   height: 8px;
   background: var(--accent);
 }
-.feature:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.feature:hover { background: color-mix(in srgb, var(--surface-2) 60%, #d9a437 40%); border-color: color-mix(in srgb, var(--line-strong) 70%, #d9a437 30%); }
 .f-icon {
   flex: none;
   width: 40px;
