@@ -386,8 +386,9 @@ main > section + section { border-top: 1px solid var(--line); }
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 6px 0 6px;
+  align-self: center;
 }
-.feature p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+.feature p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); align-self: center; }
 
 /* ---- Water gallery ---- */
 .water-section { padding-top: 64px; }
