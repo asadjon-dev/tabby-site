@@ -521,8 +521,12 @@ main > section + section { border-top: 1px solid var(--line); }
   margin-bottom: -13px;
 }
 
-.privacy-list li:not(:last-child) strong {
-  margin-bottom: -13px;
+.privacy-list li:nth-child(-n+2) strong {
+  margin-bottom: -15px;
+}
+
+.privacy-list li:nth-child(-n+2) span:not(.p-icon) {
+  margin-top: -1px;
 }
 .privacy-list span:not(.p-icon) {
   display: block;
