@@ -678,7 +678,7 @@ main > section + section { border-top: 1px solid var(--line); }
   font-weight: 500;
 }
 .doc-link strong svg { width: 13px; height: 13px; flex: none; color: var(--ink-muted); }
-.doc-link span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.doc-link strong span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
 
 /* ---- Footer ---- */
 .site-footer {
