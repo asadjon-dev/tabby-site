@@ -33,14 +33,29 @@
   const preview = document.getElementById('waterPreview');
   const nameEl = document.getElementById('waterName');
   const noteEl = document.getElementById('waterNote');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let fadeTimer;
   const showStyle = key => {
     const style = styles[key];
     if (!style) return;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.style === key)));
-    preview.src = `assets/shots/${key}.webp`;
-    preview.alt = style.alt;
     nameEl.textContent = style.name;
     noteEl.textContent = style.note;
+    const src = `assets/shots/${key}.webp`;
+    clearTimeout(fadeTimer);
+    if (reducedMotion.matches) {
+      preview.src = src;
+      preview.alt = style.alt;
+      return;
+    }
+    preview.classList.add('is-swapping');
+    fadeTimer = setTimeout(() => {
+      preview.src = src;
+      preview.alt = style.alt;
+      const show = () => preview.classList.remove('is-swapping');
+      if (preview.decode) preview.decode().then(show, show);
+      else show();
+    }, 180);
   };
   tabs.forEach(tab => tab.addEventListener('click', () => showStyle(tab.dataset.style)));
 
@@ -49,16 +64,71 @@
   if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 });
   else window.addEventListener('load', warm, { once: true });
 
+  // Active nav link follows the section in view.
+  const navItems = Array.from(document.querySelectorAll('.nav-links > a[href^="#"]'))
+    .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter(item => item.section);
+  const setActiveNav = () => {
+    const y = window.scrollY + 140;
+    let current = null;
+    navItems.forEach(({ section }) => { if (section.offsetTop <= y) current = section; });
+    navItems.forEach(({ link, section }) => {
+      const on = section === current;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  if (navItems.length) {
+    setActiveNav();
+    window.addEventListener('scroll', setActiveNav, { passive: true });
+    window.addEventListener('resize', setActiveNav);
+  }
+
+  // Copy buttons for the extension addresses in the install steps.
+  const copyText = async text => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (_) { /* fall back below */ }
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  };
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      await copyText(btn.dataset.copy || '');
+      btn.classList.add('copied');
+      btn.setAttribute('aria-label', 'Copied');
+      clearTimeout(btn.copyTimer);
+      btn.copyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.setAttribute('aria-label', `Copy ${btn.dataset.copy || ''}`);
+      }, 1600);
+    });
+  });
+
   // Smooth entrance: content fades in, unblurs and lifts up as it enters the screen.
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const targets = [];
     document.querySelectorAll('.hero-copy > *, .showcase').forEach((el, i) => targets.push({ el, delay: Math.min(i, 4) * 90 }));
-    document.querySelectorAll('main > section:not(.hero) > .wrap > *, .site-footer .wrap > *').forEach((el, i) => targets.push({ el, delay: Math.min(i, 4) * 70 }));
+    document.querySelectorAll('main > section:not(.hero) > .wrap > *, .site-footer .footer-inner > *').forEach((el, i) => targets.push({ el, delay: Math.min(i, 4) * 70 }));
     targets.forEach(({ el, delay }) => {
       el.classList.add('reveal');
       el.style.setProperty('--reveal-delay', delay + 'ms');
     });
+    let observerWorked = false;
+    const revealAll = () => targets.forEach(({ el }) => el.classList.add('is-in'));
     const observer = new IntersectionObserver(entries => {
+      observerWorked = true;
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-in');
@@ -66,5 +136,12 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     targets.forEach(({ el }) => observer.observe(el));
+    // Fail-safe: if the observer gives no answer, show everything.
+    setTimeout(() => {
+      if (observerWorked) return;
+      revealAll();
+      observer.disconnect();
+    }, 2500);
+    window.addEventListener('beforeprint', revealAll);
   }
 })();
