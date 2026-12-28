@@ -578,6 +578,7 @@ main > section + section { border-top: 1px solid var(--line); }
   max-width: 46ch;
   margin-bottom: 24px;
 }
+.install-copy p .warn { color: #f87171; font-weight: 500; }
 .install-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .install-copy .install-foot {
   margin: 20px 0 0;
