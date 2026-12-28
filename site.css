@@ -374,10 +374,7 @@ main > section + section { border-top: 1px solid var(--line); }
   height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
   color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line);
 }
 .f-icon svg { width: 20px; height: 20px; }
 .feature h3 {
@@ -507,10 +504,7 @@ main > section + section { border-top: 1px solid var(--line); }
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
   color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line);
 }
 .p-icon svg { width: 18px; height: 18px; }
 .privacy-list strong {
