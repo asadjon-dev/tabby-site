@@ -48,4 +48,23 @@
   const warm = () => Object.keys(styles).forEach(key => { const img = new Image(); img.src = `assets/shots/${key}.webp`; });
   if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 });
   else window.addEventListener('load', warm, { once: true });
+
+  // Smooth entrance: content fades in, unblurs and lifts up as it enters the screen.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const targets = [];
+    document.querySelectorAll('.hero-copy > *, .showcase').forEach((el, i) => targets.push({ el, delay: Math.min(i, 4) * 90 }));
+    document.querySelectorAll('main > section:not(.hero) > .wrap > *, .site-footer .wrap > *').forEach((el, i) => targets.push({ el, delay: Math.min(i, 4) * 70 }));
+    targets.forEach(({ el, delay }) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-delay', delay + 'ms');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(({ el }) => observer.observe(el));
+  }
 })();
