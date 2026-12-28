@@ -348,9 +348,6 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .feature {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
   padding: 28px 28px 34px;
   border-radius: 16px;
   border: 1px solid var(--line);
@@ -368,22 +365,25 @@ main > section + section { border-top: 1px solid var(--line); }
   background: var(--accent);
 }
 .feature:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.f-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
 .f-icon {
   flex: none;
-  width: 40px;
-  height: 40px;
   display: grid;
   place-items: center;
   color: var(--ink-soft);
 }
-.f-icon svg { width: 30px; height: 30px; }
+.f-icon svg { display: block; width: 30px; height: 30px; }
 .feature h3 {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  margin: 6px 0 6px;
-  margin-top: -5px;
+  margin: 0;
 }
 .feature p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
 
@@ -755,7 +755,7 @@ main > section + section { border-top: 1px solid var(--line); }
   .privacy-card { padding: 28px 20px; border-radius: 16px; }
   .privacy-card p { font-size: 15.5px; }
   .install-panel { padding: 24px 20px; border-radius: 16px; }
-  .feature { padding: 24px 20px 30px; gap: 14px; }
+  .feature { padding: 24px 20px 30px; }
   .oss-panel { padding: 22px 20px 20px; border-radius: 16px; }
   .oss-code { display: none; }
   .doc-links { margin-top: 14px; }
