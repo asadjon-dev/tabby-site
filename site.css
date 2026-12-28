@@ -341,6 +341,14 @@ h1, h2, h3, p { margin-top: 0; }
 /* ---- Sections ---- */
 main > section + section { border-top: 1px solid var(--line); }
 .section { padding: 80px 24px; }
+#features {
+  background: rgba(35, 45, 50, 0.45);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#features + .water-section { border-top: 0; }
 .wrap { max-width: 1160px; margin: 0 auto; }
 .section-head {
   max-width: 640px;
