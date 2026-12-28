@@ -211,7 +211,7 @@ h1, h2, h3, p { margin-top: 0; }
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid transparent;
   font-weight: 500;
   font-size: 15.5px;
@@ -283,7 +283,7 @@ h1, h2, h3, p { margin-top: 0; }
 .showcase { max-width: 1060px; margin: 0 auto; min-width: 0; }
 .browser {
   padding: 8px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.8);
@@ -379,7 +379,7 @@ main > section + section { border-top: 1px solid var(--line); }
 .feature {
   position: relative;
   padding: 28px 28px 34px;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--surface);
   overflow: hidden;
@@ -433,7 +433,7 @@ main > section + section { border-top: 1px solid var(--line); }
   gap: 2px;
   text-align: left;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   transition: background-color 0.15s, border-color 0.15s;
@@ -458,7 +458,7 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .water-frame {
   aspect-ratio: 3 / 2;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: #05080f;
@@ -487,7 +487,7 @@ main > section + section { border-top: 1px solid var(--line); }
   grid-template-columns: 1.05fr 0.95fr;
   gap: 48px;
   align-items: center;
-  border-radius: 20px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -558,7 +558,7 @@ main > section + section { border-top: 1px solid var(--line); }
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   padding: 48px;
-  border-radius: 20px;
+  border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -649,7 +649,7 @@ main > section + section { border-top: 1px solid var(--line); }
   position: relative;
   overflow: hidden;
   padding: 28px 32px 26px;
-  border-radius: 20px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: linear-gradient(135deg, #121c2a 0%, #0b1018 58%);
 }
@@ -703,7 +703,7 @@ main > section + section { border-top: 1px solid var(--line); }
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 13px;
@@ -805,11 +805,11 @@ main > section + section { border-top: 1px solid var(--line); }
   .section { padding: 64px 20px; }
   .water-section { padding-top: 48px; }
   .privacy-section { padding: 16px 20px 24px; }
-  .privacy-card { padding: 28px 20px; border-radius: 16px; }
+  .privacy-card { padding: 28px 20px; border-radius: 12px; }
   .privacy-card p { font-size: 15.5px; }
-  .install-panel { padding: 24px 20px; border-radius: 16px; }
+  .install-panel { padding: 24px 20px; border-radius: 12px; }
   .feature { padding: 24px 20px 30px; }
-  .oss-panel { padding: 22px 20px 20px; border-radius: 16px; }
+  .oss-panel { padding: 22px 20px 20px; border-radius: 12px; }
   .oss-code { display: none; }
   .doc-links { margin-top: 14px; }
   .oss-actions .btn { width: 100%; }
