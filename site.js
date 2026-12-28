@@ -66,6 +66,23 @@
     }, 180);
   };
   tabs.forEach(tab => tab.addEventListener('click', () => showStyle(tab.dataset.style)));
+  const tabGroup = document.querySelector('.water-tabs');
+  if (tabGroup) {
+    tabGroup.addEventListener('keydown', event => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      const current = tabs.indexOf(document.activeElement);
+      if (current === -1) return;
+      event.preventDefault();
+      let next = current;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      tabs[next].focus();
+      showStyle(tabs[next].dataset.style);
+    });
+  }
 
   // Preload the other shots after the page is idle, so switching feels instant.
   const warm = () => Object.keys(styles).forEach(key => { const img = new Image(); img.src = `assets/shots/${key}.webp`; });
@@ -83,6 +100,11 @@
       const top = section.getBoundingClientRect().top + window.scrollY;
       if (top <= y) current = section;
     });
+    const afterNav = document.getElementById('open-source');
+    if (afterNav) {
+      const top = afterNav.getBoundingClientRect().top + window.scrollY;
+      if (top <= y) current = null;
+    }
     navItems.forEach(({ link, section }) => {
       const on = section === current;
       link.classList.toggle('is-active', on);
@@ -114,15 +136,23 @@
     document.execCommand('copy');
     area.remove();
   };
+  const copyStatus = document.getElementById('copyStatus');
+  let copyStatusTimer;
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
-      await copyText(btn.dataset.copy || '');
+      const text = btn.dataset.copy || '';
+      await copyText(text);
       btn.classList.add('copied');
       btn.setAttribute('aria-label', 'Copied');
+      if (copyStatus) {
+        copyStatus.textContent = `Copied ${text}`;
+        clearTimeout(copyStatusTimer);
+        copyStatusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 1600);
+      }
       clearTimeout(btn.copyTimer);
       btn.copyTimer = setTimeout(() => {
         btn.classList.remove('copied');
-        btn.setAttribute('aria-label', `Copy ${btn.dataset.copy || ''}`);
+        btn.setAttribute('aria-label', `Copy ${text}`);
       }, 1600);
     });
   });

@@ -20,7 +20,7 @@
   --surface-2: #131a24;
   --ink: #eef3fa;
   --ink-soft: #97a4b7;
-  --ink-muted: #6c788a;
+  --ink-muted: #7e8b9f;
   --accent: #1878f1;
   --accent-hover: #2b83ff;
   --accent-bright: #4c9aff;
@@ -89,6 +89,18 @@ h1, h2, h3, p { margin-top: 0; }
   outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {
@@ -321,6 +333,12 @@ h1, h2, h3, p { margin-top: 0; }
   transition: color 0.15s, background-color 0.15s;
 }
 .browser-open:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.demo-hint {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
 .browser-view {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -580,8 +598,14 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .install-copy p .warn { display: block; margin-top: 4px; color: #f87171; font-weight: 500; }
 .install-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.install-copy .install-version {
+  margin: 16px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
 .install-copy .install-foot {
-  margin: 20px 0 0;
+  margin: 8px 0 0;
   font-size: 13.5px;
   color: var(--ink-muted);
 }
@@ -816,6 +840,7 @@ main > section + section { border-top: 1px solid var(--line); }
   .hero-lead { font-size: 16.5px; }
   .browser-view iframe { display: none; }
   .browser-shot { display: block; }
+  .demo-hint { display: none; }
   .browser-address { justify-content: flex-start; padding: 0 12px; }
   .section { padding: 64px 20px; }
   .water-section { padding-top: 48px; }
