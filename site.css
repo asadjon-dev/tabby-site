@@ -114,9 +114,9 @@ h1, h2, h3, p { margin-top: 0; }
   transition: background-color 0.2s, border-color 0.2s;
 }
 .site-header.scrolled {
-  background: rgba(8, 11, 17, 0.72);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(35, 45, 50, 0.45);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
   border-bottom-color: var(--line);
 }
 .nav {
