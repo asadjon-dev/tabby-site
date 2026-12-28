@@ -24,7 +24,7 @@
   // Water background gallery.
   const styles = {
     text: { name: 'Text Waves', note: 'Your word, drawn in waves', alt: 'Tabby new tab with the Text Waves background' },
-    photo: { name: 'Your Photo or Video', note: 'Your own wallpaper, moving with water', alt: 'Tabby new tab with your own photo as the wallpaper' },
+    photo: { name: 'Your Photo or Video', note: 'Your own wallpaper', alt: 'Tabby new tab with your own photo as the wallpaper' },
     bends: { name: 'Color Bends', note: 'Wide ribbons of light', alt: 'Tabby new tab with the Color Bends background' },
     flux: { name: 'Flux Lines', note: 'Thin lines of light', alt: 'Tabby new tab with the Flux Lines background' },
     pixels: { name: 'Pixel Blast', note: 'A field of glowing dots', alt: 'Tabby new tab with the Pixel Blast background' }
