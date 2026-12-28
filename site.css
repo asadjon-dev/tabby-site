@@ -24,8 +24,8 @@
   --accent: #1878f1;
   --accent-hover: #2b83ff;
   --accent-bright: #4c9aff;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.15);
+  --line-strong: rgba(255, 255, 255, 0.25);
   --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
@@ -345,8 +345,8 @@ main > section + section { border-top: 1px solid var(--line); }
   background: rgba(35, 45, 50, 0.45);
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 #features + .water-section { border-top: 0; }
 #features .section-head { margin-bottom: 44px; }
@@ -727,7 +727,7 @@ main > section + section { border-top: 1px solid var(--line); }
   background: rgba(35, 45, 50, 0.45);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--line);
   color: #fff;
 }
 .footer-inner {
