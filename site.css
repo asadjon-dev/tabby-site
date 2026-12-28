@@ -349,6 +349,7 @@ main > section + section { border-top: 1px solid var(--line); }
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 #features + .water-section { border-top: 0; }
+#features .section-head { margin-bottom: 44px; }
 .wrap { max-width: 1160px; margin: 0 auto; }
 .section-head {
   max-width: 640px;
@@ -373,7 +374,7 @@ main > section + section { border-top: 1px solid var(--line); }
 .feature-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 28px;
 }
 .feature {
   position: relative;
