@@ -376,7 +376,7 @@ main > section + section { border-top: 1px solid var(--line); }
   place-items: center;
   color: var(--ink-soft);
 }
-.f-icon svg { width: 26px; height: 26px; }
+.f-icon svg { width: 30px; height: 30px; }
 .feature h3 {
   font-family: var(--font-display);
   font-size: 18px;
@@ -506,7 +506,7 @@ main > section + section { border-top: 1px solid var(--line); }
   place-items: center;
   color: var(--ink-soft);
 }
-.p-icon svg { width: 24px; height: 24px; }
+.p-icon svg { width: 28px; height: 28px; }
 .privacy-list strong {
   display: block;
   font-family: var(--font-display);
