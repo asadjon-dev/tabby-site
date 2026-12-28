@@ -105,6 +105,7 @@
       const top = afterNav.getBoundingClientRect().top + window.scrollY;
       if (top <= y) current = null;
     }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = null;
     navItems.forEach(({ link, section }) => {
       const on = section === current;
       link.classList.toggle('is-active', on);
