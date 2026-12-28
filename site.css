@@ -620,7 +620,8 @@ main > section + section { border-top: 1px solid var(--line); }
 .step-text, .step-body { flex: 1; min-width: 0; padding-top: 2px; }
 .steps strong { color: var(--ink); font-weight: 600; }
 .steps p { margin: 0; }
-.step-codes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.step-codes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.code-or { font-size: 13.5px; color: var(--ink-muted); }
 .steps code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
