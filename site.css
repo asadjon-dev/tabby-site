@@ -340,7 +340,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* ---- Sections ---- */
 main > section + section { border-top: 1px solid var(--line); }
-#privacy, #open-source { border-top: 0; }
+#privacy, #download, #open-source { border-top: 0; }
 .section { padding: 80px 24px; }
 #features {
   background: rgba(35, 45, 50, 0.45);
