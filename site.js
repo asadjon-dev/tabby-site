@@ -50,11 +50,19 @@
     }
     preview.classList.add('is-swapping');
     fadeTimer = setTimeout(() => {
+      let done = false;
+      let showTimer;
+      const show = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(showTimer);
+        preview.classList.remove('is-swapping');
+      };
+      showTimer = setTimeout(show, 700);
+      preview.addEventListener('load', show, { once: true });
+      preview.addEventListener('error', show, { once: true });
       preview.src = src;
       preview.alt = style.alt;
-      const show = () => preview.classList.remove('is-swapping');
-      if (preview.decode) preview.decode().then(show, show);
-      else show();
     }, 180);
   };
   tabs.forEach(tab => tab.addEventListener('click', () => showStyle(tab.dataset.style)));
@@ -71,7 +79,10 @@
   const setActiveNav = () => {
     const y = window.scrollY + 140;
     let current = null;
-    navItems.forEach(({ section }) => { if (section.offsetTop <= y) current = section; });
+    navItems.forEach(({ section }) => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (top <= y) current = section;
+    });
     navItems.forEach(({ link, section }) => {
       const on = section === current;
       link.classList.toggle('is-active', on);
