@@ -119,6 +119,30 @@
     window.addEventListener('resize', setActiveNav);
   }
 
+  // Download button: the caret opens the Chrome / Firefox choices on touch screens.
+  const downloadMenus = Array.from(document.querySelectorAll('.download-menu'));
+  const closeDownloads = except => downloadMenus.forEach(menu => {
+    if (menu === except) return;
+    menu.classList.remove('open');
+    const caret = menu.querySelector('.download-caret');
+    if (caret) caret.setAttribute('aria-expanded', 'false');
+  });
+  downloadMenus.forEach(menu => {
+    const caret = menu.querySelector('.download-caret');
+    if (!caret) return;
+    caret.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = !menu.classList.contains('open');
+      closeDownloads(menu);
+      menu.classList.toggle('open', open);
+      caret.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.download-menu')) closeDownloads();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDownloads(); });
+
   // Copy buttons for the extension addresses in the install steps.
   const copyText = async text => {
     if (navigator.clipboard && navigator.clipboard.writeText) {

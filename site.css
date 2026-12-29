@@ -252,6 +252,53 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .btn-light:hover { background: #ffffff; }
 
+/* Split download button with browser choices. Opens on hover, focus or tap. */
+.download-menu { position: relative; display: inline-flex; }
+.download-menu .download-main { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 16px; }
+.download-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.download-caret:hover, .download-menu.open .download-caret { background: var(--accent-hover); }
+.download-caret svg { width: 18px; height: 18px; transition: transform 0.15s; }
+.download-menu:hover .download-caret svg, .download-menu.open .download-caret svg { transform: rotate(180deg); }
+.download-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--surface-2);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  z-index: 30;
+}
+.download-menu:hover .download-options,
+.download-menu:focus-within .download-options,
+.download-menu.open .download-options { display: flex; }
+.download-options a {
+  padding: 10px 10px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+}
+.download-options a:hover, .download-options a:focus-visible { background: rgba(255, 255, 255, 0.08); }
+
 /* ---- Hero ---- */
 .hero {
   padding: 64px 24px 48px;
@@ -853,6 +900,9 @@ main > section + section { border-top: 1px solid var(--line); }
   .oss-code { display: none; }
   .doc-links { margin-top: 14px; }
   .oss-actions .btn { width: 100%; }
+  .oss-actions .download-menu { width: 100%; }
+  .download-menu .download-main { flex: 1; }
+  .download-options { left: 0; right: 0; }
   .browser-bar { gap: 8px; padding: 2px 4px 8px; }
   .browser { padding: 8px; border-radius: 12px; }
   .browser-view { border-radius: 6px; }
@@ -866,6 +916,7 @@ main > section + section { border-top: 1px solid var(--line); }
   .browser-dots { display: none; }
   .install-actions { flex-direction: column; align-items: stretch; }
   .install-actions .btn { width: 100%; }
+  .install-actions .download-menu, .hero-actions .download-menu, .oss-actions .download-menu { width: 100%; }
 }
 
 /* ---- Entrance animation ---- */
